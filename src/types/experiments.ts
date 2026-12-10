@@ -28,10 +28,10 @@ export const GetExperimentMetricsParamsSchema = z
         "Campaign IDs whose experiments to export (can specify multiple)"
       ),
     startDateTime: IterableDateTimeSchema.optional().describe(
-      "Export starting from (ISO 8601 format)"
+      "Export starting from (ISO 8601 format, UTC if no zone is given)"
     ),
     endDateTime: IterableDateTimeSchema.optional().describe(
-      "Export ending at (ISO 8601 format)"
+      "Export ending at (ISO 8601 format, UTC if no zone is given)"
     ),
   })
   .describe("Parameters for getting experiment metrics");
@@ -66,10 +66,10 @@ export const ListExperimentsParamsSchema = z
       "Filter by status (draft, running, finished)"
     ),
     startDate: IterableDateTimeSchema.optional().describe(
-      "Filter experiments starting from this date (ISO 8601 format)"
+      "Filter experiments starting from this date (ISO 8601 format, UTC if no zone is given)"
     ),
     endDate: IterableDateTimeSchema.optional().describe(
-      "Filter experiments ending before this date (ISO 8601 format)"
+      "Filter experiments ending before this date (ISO 8601 format, UTC if no zone is given)"
     ),
     limit: z
       .number()
@@ -339,10 +339,10 @@ export const GetExperimentTrendsParamsSchema = z
   .object({
     experimentId: z.number().describe("Experiment ID"),
     startDateTime: IterableISODateTimeSchema.optional().describe(
-      "Series start (ISO 8601). Required when endDateTime is set."
+      "Series start (ISO 8601, UTC if no zone is given). Required when endDateTime is set."
     ),
     endDateTime: IterableISODateTimeSchema.optional().describe(
-      "Series end (ISO 8601). Required when startDateTime is set."
+      "Series end (ISO 8601, UTC if no zone is given). Required when startDateTime is set."
     ),
   })
   .refine(

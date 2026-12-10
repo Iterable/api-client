@@ -60,7 +60,7 @@ export const SendEmailParamsSchema = z
       .optional()
       .describe("Data fields for email personalization"),
     sendAt: IterableDateTimeSchema.optional().describe(
-      "When to send the email (YYYY-MM-DD HH:MM:SS format)"
+      "When to send the email (YYYY-MM-DD HH:MM:SS format, in UTC)"
     ),
     allowRepeatMarketingSends: z
       .boolean()
@@ -184,7 +184,7 @@ export const SendSMSParamsSchema = z
       .optional()
       .describe("Data fields for personalization"),
     sendAt: IterableDateTimeSchema.optional().describe(
-      "When to send (YYYY-MM-DD HH:MM:SS format)"
+      "When to send (YYYY-MM-DD HH:MM:SS format, in UTC)"
     ),
     allowRepeatMarketingSends: z
       .boolean()
@@ -213,7 +213,7 @@ export const SendWhatsAppParamsSchema = z
       .optional()
       .describe("Data fields for personalization"),
     sendAt: IterableDateTimeSchema.optional().describe(
-      "When to send (YYYY-MM-DD HH:MM:SS format)"
+      "When to send (YYYY-MM-DD HH:MM:SS format, in UTC)"
     ),
     allowRepeatMarketingSends: z
       .boolean()
@@ -241,7 +241,7 @@ export const SendWebPushParamsSchema = z
       .optional()
       .describe("Data fields for personalization"),
     sendAt: IterableDateTimeSchema.optional().describe(
-      "When to send (YYYY-MM-DD HH:MM:SS format)"
+      "When to send (YYYY-MM-DD HH:MM:SS format, in UTC)"
     ),
     allowRepeatMarketingSends: z
       .boolean()
@@ -268,7 +268,7 @@ export const SendPushParamsSchema = z
       .optional()
       .describe("Data fields for personalization"),
     sendAt: IterableDateTimeSchema.optional().describe(
-      "When to send (YYYY-MM-DD HH:MM:SS format)"
+      "When to send (YYYY-MM-DD HH:MM:SS format, in UTC)"
     ),
     allowRepeatMarketingSends: z
       .boolean()
@@ -335,7 +335,7 @@ export const SendInAppParamsSchema = z
       .optional()
       .describe("Data fields for personalization"),
     sendAt: IterableDateTimeSchema.optional().describe(
-      "When to send (YYYY-MM-DD HH:MM:SS format)"
+      "When to send (YYYY-MM-DD HH:MM:SS format, in UTC)"
     ),
     allowRepeatMarketingSends: z
       .boolean()
