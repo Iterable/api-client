@@ -151,10 +151,10 @@ export const GetSentMessagesParamsSchema = z
       .optional()
       .describe("Only include messages from these campaigns"),
     startDateTime: IterableDateTimeSchema.optional().describe(
-      "Start date time (yyyy-MM-dd HH:mm:ss ZZ)"
+      "Start date time (yyyy-MM-dd HH:mm:ss ZZ, zone-less date-times with a space or T separator are UTC)"
     ),
     endDateTime: IterableDateTimeSchema.optional().describe(
-      "End date time (yyyy-MM-dd HH:mm:ss ZZ)"
+      "End date time (yyyy-MM-dd HH:mm:ss ZZ, zone-less date-times with a space or T separator are UTC)"
     ),
     excludeBlastCampaigns: z
       .boolean()

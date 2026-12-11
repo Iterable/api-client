@@ -12,29 +12,48 @@ export const FlexibleTimestampSchema = z.union([
   z.number().finite(),
 ]);
 
-/** Accepts Date objects or date strings, converts to YYYY-MM-DD HH:MM:SS format for most Iterable endpoints */
-export const IterableDateTimeSchema = z
-  .union([
-    z.date(),
-    z.string().refine((str) => !isNaN(Date.parse(str)), "Invalid date string"),
-  ])
-  .transform((val) => {
-    const date = val instanceof Date ? val : new Date(val);
-    return date
-      .toISOString()
-      .replace("T", " ")
-      .replace(/\.\d{3}Z$/, "");
+/**
+ * Iterable date-times without a zone (e.g. its own "YYYY-MM-DD HH:MM:SS") are UTC,
+ * but `new Date()` reads them as machine-local time, so parse those as UTC.
+ * Surrounding whitespace is trimmed before matching, and any other string is
+ * parsed by `new Date()` as before.
+ */
+const ZONELESS_DATE_TIME =
+  /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/;
+const toUtcDate = (val: Date | string): Date => {
+  if (val instanceof Date) {
+    return val;
+  }
+  const trimmed = val.trim();
+  return new Date(
+    ZONELESS_DATE_TIME.test(trimmed) ? `${trimmed.replace(" ", "T")}Z` : val
+  );
+};
+
+/** Parses once, rejects an invalid result through Zod, and passes on the same Date to format */
+const IterableDateSchema = z
+  .union([z.date(), z.string()])
+  .transform((val, ctx) => {
+    const date = toUtcDate(val);
+    if (isNaN(date.getTime())) {
+      ctx.addIssue({ code: "custom", message: "Invalid date string" });
+      return z.NEVER;
+    }
+    return date;
   });
 
-/** Accepts Date objects or date strings, converts to ISO-8601 format for scheduling endpoints */
-export const IterableISODateTimeSchema = z
-  .union([
-    z.date(),
-    z.string().refine((str) => !isNaN(Date.parse(str)), "Invalid date string"),
-  ])
-  .transform((val) =>
-    (val instanceof Date ? val : new Date(val)).toISOString()
-  );
+/** Accepts Date objects or date strings (zone-less date-times with a space or T separator are UTC), converts to YYYY-MM-DD HH:MM:SS format in UTC for most Iterable endpoints */
+export const IterableDateTimeSchema = IterableDateSchema.transform((date) =>
+  date
+    .toISOString()
+    .replace("T", " ")
+    .replace(/\.\d{3}Z$/, "")
+);
+
+/** Accepts Date objects or date strings (zone-less date-times with a space or T separator are UTC), converts to ISO-8601 format for scheduling endpoints */
+export const IterableISODateTimeSchema = IterableDateSchema.transform((date) =>
+  date.toISOString()
+);
 
 export type UnixTimestamp = z.infer<typeof UnixTimestampSchema>;
 export type ISODateTime = z.infer<typeof ISODateTimeSchema>;

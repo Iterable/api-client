@@ -135,10 +135,10 @@ export type GetChildCampaignsParams = z.infer<
 export const GetCampaignMetricsParamsSchema = z.object({
   campaignId: z.number().describe("Campaign ID to get metrics for"),
   startDateTime: IterableDateTimeSchema.describe(
-    "Start of the metrics date range (YYYY-MM-DD HH:MM:SS format). Always use the narrowest window possible for performance."
+    "Start of the metrics date range (YYYY-MM-DD HH:MM:SS format, in UTC). Always use the narrowest window possible for performance."
   ),
   endDateTime: IterableDateTimeSchema.describe(
-    "End of the metrics date range (YYYY-MM-DD HH:MM:SS format). Always use the narrowest window possible for performance."
+    "End of the metrics date range (YYYY-MM-DD HH:MM:SS format, in UTC). Always use the narrowest window possible for performance."
   ),
 });
 
@@ -259,7 +259,7 @@ export const RecipientTimeZoneSchema = z.object({
 export const ScheduleCampaignParamsSchema = z.object({
   campaignId: z.number().describe("Campaign ID to schedule"),
   sendAt: IterableISODateTimeSchema.describe(
-    "When to send (ISO-8601 format, e.g. 2024-12-20T10:15:30Z)"
+    "When to send (ISO-8601 format, e.g. 2024-12-20T10:15:30Z, zone-less date-times with a space or T separator are UTC)"
   ),
   recipientTimeZone: RecipientTimeZoneSchema.optional().describe(
     "Recipient timezone configuration"

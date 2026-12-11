@@ -91,10 +91,10 @@ export const StartExportJobParamsSchema = z.object({
     .enum(["text/csv", "application/x-json-stream"])
     .describe("Output format"),
   startDateTime: IterableDateTimeSchema.optional().describe(
-    "Export events occurring or users updated after date and time inclusive"
+    "Export events occurring or users updated after date and time inclusive (zone-less date-times with a space or T separator are UTC)"
   ),
   endDateTime: IterableDateTimeSchema.optional().describe(
-    "Export events occurring or users updated before date and time exclusive"
+    "Export events occurring or users updated before date and time exclusive (zone-less date-times with a space or T separator are UTC)"
   ),
   campaignId: z
     .number()
