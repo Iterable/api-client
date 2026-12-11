@@ -259,7 +259,7 @@ export const RecipientTimeZoneSchema = z.object({
 export const ScheduleCampaignParamsSchema = z.object({
   campaignId: z.number().describe("Campaign ID to schedule"),
   sendAt: IterableISODateTimeSchema.describe(
-    "When to send (ISO-8601 format, e.g. 2024-12-20T10:15:30Z, UTC if no zone is given)"
+    "When to send (ISO-8601 format, e.g. 2024-12-20T10:15:30Z, zone-less date-times with a space or T separator are UTC)"
   ),
   recipientTimeZone: RecipientTimeZoneSchema.optional().describe(
     "Recipient timezone configuration"

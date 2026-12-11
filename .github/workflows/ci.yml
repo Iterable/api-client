@@ -39,3 +39,5 @@ jobs:
 
       - name: Run unit tests
         run: pnpm test:unit
+        env:
+          TZ: America/New_York

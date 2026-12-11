@@ -47,6 +47,28 @@ describe("Date Schema Transformations", () => {
     );
   });
 
+  it("should trim surrounding whitespace before reading zone-less strings as UTC", () => {
+    expect(IterableDateTimeSchema.parse("2024-12-01 15:30:45 ")).toBe(
+      "2024-12-01 15:30:45"
+    );
+    expect(IterableISODateTimeSchema.parse("2024-12-01 15:30:45 ")).toBe(
+      "2024-12-01T15:30:45.000Z"
+    );
+    expect(IterableISODateTimeSchema.parse(" 2024-12-01T15:30:45\n")).toBe(
+      "2024-12-01T15:30:45.000Z"
+    );
+  });
+
+  // Node's legacy parser accepts "0002-13-01 15:30:45", but the normalized ISO
+  // string is invalid, so safeParse must report an issue instead of throwing
+  it("should return a validation error when the parsed date is invalid", () => {
+    for (const schema of [IterableDateTimeSchema, IterableISODateTimeSchema]) {
+      expect(schema.safeParse("0002-13-01 15:30:45").success).toBe(false);
+      expect(schema.safeParse("invalid").success).toBe(false);
+      expect(schema.safeParse(new Date(NaN)).success).toBe(false);
+    }
+  });
+
   it("should reject invalid dates", () => {
     expect(() => IterableDateTimeSchema.parse("invalid")).toThrow();
     expect(() => IterableISODateTimeSchema.parse("invalid")).toThrow();

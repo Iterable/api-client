@@ -312,10 +312,10 @@ export const GetTemplatesParamsSchema = z.object({
     .optional()
     .describe("Filter by message medium"),
   startDateTime: IterableDateTimeSchema.optional().describe(
-    "Get templates created at or after this date time (yyyy-MM-dd HH:mm:ss [ZZ], UTC if no zone is given)"
+    "Get templates created at or after this date time (yyyy-MM-dd HH:mm:ss [ZZ], zone-less date-times with a space or T separator are UTC)"
   ),
   endDateTime: IterableDateTimeSchema.optional().describe(
-    "Get templates created before this date time (yyyy-MM-dd HH:mm:ss [ZZ], UTC if no zone is given)"
+    "Get templates created before this date time (yyyy-MM-dd HH:mm:ss [ZZ], zone-less date-times with a space or T separator are UTC)"
   ),
 });
 
